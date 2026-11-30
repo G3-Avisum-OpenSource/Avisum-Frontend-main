@@ -36,6 +36,7 @@ export class Dashboard implements AfterViewInit, OnDestroy {
   private markers = new Map<number, any>();
   private renderInterval: ReturnType<typeof setInterval> | null = null;
 
+  //Api de google maps
   ngAfterViewInit() {
     this.map = L.map('monitoring-map').setView([-12.06, -77.04], 12);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {

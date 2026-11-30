@@ -13,6 +13,7 @@ export interface DatosConductor {
   dni: string;
   placa: string;
   ruta: string;
+  email: string;
 }
 export type ErroresConductor = Partial<Record<keyof DatosConductor, string>>;
 
@@ -27,6 +28,7 @@ interface EmployeeRes {
   fullName?: string;
   dni?: string;
   plateNumber: string;
+  email?: string | null;
   status: 'ACTIVE' | 'INACTIVE';
 }
 
@@ -52,6 +54,7 @@ const aDriver = (e: EmployeeRes): Driver => {
     placa: e.plateNumber,
     estado: e.status === 'ACTIVE' ? 'ACTIVO' : 'INACTIVO',
     foto: avatarFor({ firstName: nombre, lastName: apellido }),
+    email: e.email ?? '',
   });
 };
 
@@ -136,6 +139,9 @@ export class UsersStateService {
     else if (todos.some((x) => x.dni === d.dni && x.id !== idActual))
       e.dni = 'Ya existe un conductor con este DNI.';
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim()))
+      e.email = 'Escribe un correo valido.';
+
     const placa = d.placa.trim().toUpperCase();
     if (!/^[A-Z0-9]{3}-[A-Z0-9]{3,4}$/.test(placa)) e.placa = 'Usa el formato ABC-1234.';
     else if (todos.some((x) => x.placa === placa && x.id !== idActual))
@@ -165,6 +171,7 @@ export class UsersStateService {
           fullName: `${firstName} ${lastName}`,
           dni: d.dni,
           plateNumber: placa,
+          email: d.email.trim(),
           status: 'ACTIVE',
         }),
       ),
@@ -187,6 +194,7 @@ export class UsersStateService {
         fullName: `${firstName} ${lastName}`,
         dni: d.dni,
         plateNumber: placa,
+        email: d.email.trim(),
       }),
     ];
     if (unidad)

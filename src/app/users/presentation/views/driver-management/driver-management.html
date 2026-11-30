@@ -106,6 +106,13 @@
             @if (errores().dni) { <small class="dm-err">{{ errores().dni }}</small> }
           </div>
           <div class="dm-field">
+            <label for="f-email">Correo electrónico</label>
+            <input id="f-email" type="email" placeholder="conductor@correo.com" [value]="form().email"
+                   (input)="onInput('email', $event)" [attr.aria-invalid]="!!errores().email" autocomplete="off" />
+            @if (errores().email) { <small class="dm-err">{{ errores().email }}</small> }
+          </div>
+
+          <div class="dm-field">
             <label for="f-placa">Placa de la unidad</label>
             <input id="f-placa" placeholder="ABC-1234" [value]="form().placa" (input)="onInput('placa', $event)"
                    [attr.aria-invalid]="!!errores().placa" autocomplete="off" />

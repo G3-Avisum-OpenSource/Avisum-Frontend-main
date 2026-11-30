@@ -10,11 +10,12 @@ export class Driver implements BaseEntity {
   private _placa: string;
   private _estado: string;
   private _foto: string;
+  private _email: string;
 
   constructor(props: {
     id: number; nombre: string; apellido: string; dni: string;
     codigoEmpleado: string; codigoQr: string; placa: string;
-    estado: string; foto: string;
+    estado: string; foto: string; email?: string;
   }) {
     this._id = props.id;
     this._nombre = props.nombre;
@@ -25,6 +26,7 @@ export class Driver implements BaseEntity {
     this._placa = props.placa;
     this._estado = props.estado;
     this._foto = props.foto;
+    this._email = props.email ?? '';
   }
 
   get id(): number { return this._id; }
@@ -45,6 +47,8 @@ export class Driver implements BaseEntity {
   set estado(v: string) { this._estado = v; }
   get foto(): string { return this._foto; }
   set foto(v: string) { this._foto = v; }
+  get email(): string { return this._email; }
+  set email(v: string) { this._email = v; }
 
   get nombreCompleto(): string { return `${this._nombre} ${this._apellido}`; }
 }

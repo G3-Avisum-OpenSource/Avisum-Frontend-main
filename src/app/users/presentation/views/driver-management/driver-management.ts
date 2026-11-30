@@ -14,6 +14,7 @@ const vacio = (): DatosConductor => ({
   dni: '',
   placa: '',
   ruta: 'R-42',
+  email: '',
 });
 
 @Component({
@@ -62,6 +63,7 @@ export class DriverManagement {
       dni: c.dni,
       placa: c.placa,
       ruta: this.svc.rutaDe(c.codigoEmpleado),
+      email: c.email,
     });
     this.errores.set({});
     this.editando.set(c);
@@ -113,7 +115,7 @@ export class DriverManagement {
       this.svc.crear(datos).subscribe({
         next: (nuevo) => {
           this.mostrarAviso(
-            `${nuevo.nombreCompleto} registrado. Su código de acceso es ${nuevo.codigoEmpleado}.`,
+            `${nuevo.nombreCompleto} registrado. Su código de acceso es ${nuevo.codigoEmpleado}. Se le envió un correo.`,
           );
           this.cerrar();
         },
