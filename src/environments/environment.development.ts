@@ -1,6 +1,7 @@
 export const environment = {
   production: false,
-  // La API falsa corre con json-server (npm run server) en el puerto 3000
+  // Desarrollo: backend real en localhost:9090.
+  // Sin backend: useFakeApi: true, o json-server (npm run server) con la URL http://localhost:3000/api/v1
   useFakeApi: false,
   platformProviderApiBaseUrl: 'http://localhost:9090/api/v1',
   platformProviderConductoresEndpointPath: '/employees',
