@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  // Desarrollo: backend real en localhost:9090.
+  // Desarrollo: backend Spring Boot local (repo avisum-backend) en localhost:9090.
   // Sin backend: useFakeApi: true, o json-server (npm run server) con la URL http://localhost:3000/api/v1
   useFakeApi: false,
   platformProviderApiBaseUrl: 'http://localhost:9090/api/v1',
