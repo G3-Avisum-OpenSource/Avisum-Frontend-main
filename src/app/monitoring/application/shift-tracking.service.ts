@@ -47,7 +47,7 @@ export class ShiftTrackingService {
       next: (unidades) => {
         const unidad = unidades.find((u) => u.placa === busId);
         if (!unidad) {
-          console.error('No se encontro la unidad con placa:', busId);
+          console.error('No se encontró la unidad con placa:', busId);
           return;
         }
         this.shiftsApi
